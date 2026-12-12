@@ -1,0 +1,8 @@
+model,comparison,t_statistic,p_value
+dummy,logistic_regression vs dummy,3303.127736268536,1.1996782081002272e-42
+svm,logistic_regression vs svm,0.0,1.0
+random_forest,logistic_regression vs random_forest,1.1157997465540908,0.28329423367615364
+xgboost,logistic_regression vs xgboost,1.1403111845120155,0.2732896986249283
+lightgbm,logistic_regression vs lightgbm,0.964752777885431,0.35103868172445163
+catboost,logistic_regression vs catboost,1.010070747512147,0.3296009551456659
+stacking,logistic_regression vs stacking,0.8583950752789522,0.4051315047469738
