@@ -1,0 +1,281 @@
+# Experiment configuration for Chronic Kidney Disease Prediction.
+# Edit and re-run `make train` to reproduce or extend the study.
+title: Chronic Kidney Disease Prediction
+repo: Chronic_Kidney_Disease_Prediction
+icon: 🫘
+tagline: Predict chronic kidney disease (CKD) from clinical and laboratory test results.
+theme:
+  primary: '#304C89'
+  secondary: '#5B84C4'
+  menu_icon: clipboard2-pulse
+task: classification
+seed: 42
+data:
+  path: dataset/kidney_disease.csv
+  name: Chronic Kidney Disease Dataset, UCI Machine Learning Repository
+  url: https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease
+  domain: clinical diagnosis (nephrology)
+  population: patients from a hospital in Tamil Nadu, India (2-month collection)
+target:
+  name: class
+  label: class
+  mapping:
+    ckd: 1
+    notckd: 0
+  positive_label: CKD
+  negative_label: Not CKD
+imbalanced: false
+models:
+- dummy
+- logistic_regression
+- svm
+- random_forest
+- xgboost
+- lightgbm
+- catboost
+- stacking
+tuning:
+  n_trials: 20
+  cv_folds: 3
+  timeout_per_model: 900
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 3
+  primary_metric: roc_auc
+  report_metrics:
+  - roc_auc
+  - pr_auc
+  - brier
+  - balanced_accuracy
+  - sensitivity
+  - specificity
+  - f1
+  n_bootstrap: 1000
+  threshold_strategy: youden
+  decision_curve: true
+explain:
+  n_background: 50
+  n_explain: 150
+fast:
+  models:
+  - dummy
+  - logistic_regression
+  - lightgbm
+  n_trials: 2
+  max_rows: 600
+features:
+- name: age
+  label: Age
+  min: 2
+  max: 90
+  value: 55
+  step: 1
+  dtype: numeric
+  widget: number
+- name: blood_pressure
+  label: Blood Pressure (mm/Hg)
+  min: 50
+  max: 180
+  value: 80
+  step: 1
+  dtype: numeric
+  widget: number
+- name: specific_gravity
+  label: Urine Specific Gravity
+  options:
+  - 1.005
+  - 1.01
+  - 1.015
+  - 1.02
+  - 1.025
+  index: 3
+  dtype: numeric
+  widget: select
+- name: albumin
+  label: Albumin (0-5)
+  options:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  index: 0
+  dtype: numeric
+  widget: select
+- name: sugar
+  label: Sugar (0-5)
+  options:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  index: 0
+  dtype: numeric
+  widget: select
+- name: red_blood_cells
+  label: Red Blood Cells
+  options:
+  - normal
+  - abnormal
+  index: 0
+  dtype: categorical
+  widget: select
+- name: pus_cell
+  label: Pus Cell
+  options:
+  - normal
+  - abnormal
+  index: 0
+  dtype: categorical
+  widget: select
+- name: pus_cell_clumps
+  label: Pus Cell Clumps
+  options:
+  - notpresent
+  - present
+  index: 0
+  dtype: categorical
+  widget: select
+- name: bacteria
+  label: Bacteria
+  options:
+  - notpresent
+  - present
+  index: 0
+  dtype: categorical
+  widget: select
+- name: blood_glucose_random
+  label: Random Blood Glucose (mg/dL)
+  min: 22
+  max: 490
+  value: 121
+  step: 1
+  dtype: numeric
+  widget: number
+- name: blood_urea
+  label: Blood Urea (mg/dL)
+  min: 1.0
+  max: 391.0
+  value: 42.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: serum_creatinine
+  label: Serum Creatinine (mg/dL)
+  min: 0.4
+  max: 76.0
+  value: 1.3
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: sodium
+  label: Sodium (mEq/L)
+  min: 0.0
+  max: 170.0
+  value: 140.0
+  step: 10.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: potassium
+  label: Potassium (mEq/L)
+  min: 2.5
+  max: 47.0
+  value: 4.4
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: haemoglobin
+  label: Haemoglobin (g/dL)
+  min: 3.0
+  max: 18.0
+  value: 13.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: packed_cell_volume
+  label: Packed Cell Volume (%)
+  min: 9
+  max: 54
+  value: 40
+  step: 1
+  dtype: numeric
+  widget: number
+- name: white_blood_cell_count
+  label: White Blood Cell Count (cells/cumm)
+  min: 2200
+  max: 26400
+  value: 8000
+  step: 1
+  dtype: numeric
+  widget: number
+- name: red_blood_cell_count
+  label: Red Blood Cell Count (millions/cmm)
+  min: 2.1
+  max: 8.0
+  value: 4.8
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: hypertension
+  label: Hypertension
+  options:
+  - 'yes'
+  - 'no'
+  index: 1
+  dtype: categorical
+  widget: select
+- name: diabetes_mellitus
+  label: Diabetes Mellitus
+  options:
+  - 'yes'
+  - 'no'
+  index: 1
+  dtype: categorical
+  widget: select
+- name: coronary_artery_disease
+  label: Coronary Artery Disease
+  options:
+  - 'no'
+  - 'yes'
+  index: 0
+  dtype: categorical
+  widget: select
+- name: appetite
+  label: Appetite
+  options:
+  - good
+  - poor
+  index: 0
+  dtype: categorical
+  widget: select
+- name: pedal_edema
+  label: Pedal Edema
+  options:
+  - 'no'
+  - 'yes'
+  index: 0
+  dtype: categorical
+  widget: select
+- name: anemia
+  label: Anemia
+  options:
+  - 'no'
+  - 'yes'
+  index: 0
+  dtype: categorical
+  widget: select
+app:
+  positive_text: Chronic Kidney Disease is LIKELY ⚠️
+  negative_text: Chronic Kidney Disease is UNLIKELY ✅
+  positive_is_good: false
+  proba_label: CKD probability
