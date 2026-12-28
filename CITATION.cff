@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the dataset in `references`.
+title: 'Chronic Kidney Disease Prediction: a reproducible machine-learning study'
+authors:
+- family-names: Gill
+  given-names: Jobanpreet
+type: software
+license: Apache-2.0
+repository-code: https://github.com/JOBANPREET20/Chronic_Kidney_Disease_Prediction
+keywords:
+- machine learning
+- explainable AI
+- SHAP
+- XGBoost
+- LightGBM
+- CatBoost
+- Optuna
+- clinical diagnosis (nephrology)
+references:
+- type: dataset
+  title: Chronic Kidney Disease
+  year: 2015
+  authors:
+  - name: Rubini, L.
+  - name: Soundarapandian, P.
+  - name: Eswaran, P.
+  doi: 10.24432/C5G020
